@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>LifeOS — Task Management Portfolio</title>
+  <meta name="description" content="A personal task, skills, trading and goals management dashboard.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div><strong>LifeOS</strong><span>Personal Command Center</span></div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-section="overview"><span>⌂</span>Overview</button>
+        <button class="nav-item" data-section="routine"><span>◷</span>Daily Routine</button>
+        <button class="nav-item" data-section="skills"><span>◆</span>Skills</button>
+        <button class="nav-item" data-section="trading"><span>↗</span>Trading</button>
+        <button class="nav-item" data-section="goals"><span>◎</span>Goals</button>
+        <button class="nav-item" data-section="design"><span>✦</span>UI/UX Lab</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile-mini">
+          <div class="avatar">AK</div>
+          <div><strong>Builder Mode</strong><span>ECE → Embedded</span></div>
+        </div>
+        <button id="themeBtn" class="ghost-btn">☾ Theme</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PERSONAL OPERATING SYSTEM</p>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <div class="top-actions">
+          <span class="date-chip" id="today"></span>
+          <button class="primary-btn" id="quickAdd">＋ Quick task</button>
+        </div>
+      </header>
+
+      <section id="overview" class="section active">
+        <div class="hero">
+          <div>
+            <span class="pill">FOCUS MODE</span>
+            <h2>Build the system.<br><em>Then build yourself.</em></h2>
+            <p>One dashboard for routine, engineering skills, career development, finance practice, trading goals and long-term life goals.</p>
+          </div>
+          <div class="hero-score">
+            <span>Today</span><strong id="todayScore">0%</strong><small>completion</small>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi"><span>Routine</span><strong id="routineKpi">0/5</strong><small>daily habits</small></article>
+          <article class="kpi"><span>Skills</span><strong id="skillKpi">18%</strong><small>roadmap progress</small></article>
+          <article class="kpi"><span>Trading</span><strong id="tradeKpi">₹0</strong><small>monthly P&amp;L</small></article>
+          <article class="kpi"><span>Goals</span><strong id="goalKpi">0%</strong><small>weighted progress</small></article>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel">
+            <div class="panel-head"><div><span class="eyebrow">ANALYTICS</span><h3>Task completion</h3></div><span class="muted">Last 7 days</span></div>
+            <canvas id="taskChart" height="220"></canvas>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><span class="eyebrow">ROADMAP</span><h3>Unlock pipeline</h3></div></div>
+            <div id="unlockPipeline" class="pipeline"></div>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel mini-panel"><span class="eyebrow">TODAY</span><h3>Next action</h3><p id="nextAction">Complete your first routine habit.</p><button class="text-btn" data-go="routine">Open routine →</button></article>
+          <article class="panel mini-panel"><span class="eyebrow">SKILL</span><h3>Current track</h3><p>Programming C/C++ → Embedded C → MCU → Protocols</p><button class="text-btn" data-go="skills">View roadmap →</button></article>
+          <article class="panel mini-panel"><span class="eyebrow">GOAL</span><h3>Top target</h3><p id="topGoal">Laptop</p><button class="text-btn" data-go="goals">Manage goals →</button></article>
+        </div>
+      </section>
+
+      <section id="routine" class="section">
+        <div class="section-intro"><div><span class="eyebrow">01 / DAILY SYSTEM</span><h2>Daily Routine</h2><p>Keep the foundation simple: sleep, water, mind, body and awareness.</p></div><div class="streak"><span>Streak</span><strong id="streak">0 days</strong></div></div>
+        <div class="routine-grid">
+          <article class="panel routine-card"><div class="routine-time">05:30</div><div><h3>Wake up</h3><p>Start the day without scrolling.</p></div><button class="check" data-routine="wake">✓</button></article>
+          <article class="panel routine-card"><div class="routine-time">ALL DAY</div><div><h3>3L Water</h3><p>Track your hydration target.</p></div><button class="check" data-routine="water">✓</button></article>
+          <article class="panel routine-card"><div class="routine-time">10 MIN</div><div><h3>Meditation</h3><p>Breathing, stillness and focus.</p></div><button class="check" data-routine="meditation">✓</button></article>
+          <article class="panel routine-card"><div class="routine-time">30–60 MIN</div><div><h3>Workout</h3><p>Strength, endurance or fighting practice.</p></div><button class="check" data-routine="workout">✓</button></article>
+          <article class="panel routine-card"><div class="routine-time">10 MIN</div><div><h3>Observation</h3><p>Notice people, environment and details around you.</p></div><button class="check" data-routine="observation">✓</button></article>
+        </div>
+        <div class="panel sleep-card"><div><span class="eyebrow">RECOVERY</span><h3>8-hour sleep target</h3></div><input id="sleepHours" type="range" min="0" max="12" step="0.5" value="8"><strong><span id="sleepValue">8</span>h</strong></div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="section-intro"><div><span class="eyebrow">02 / SKILL TREE</span><h2>Skills</h2><p>Three independent tracks, with deliberate unlock rules.</p></div><span class="pill">CORE → CAREER → FINANCE → TRADING</span></div>
+        <div class="skill-track" id="skillTracks"></div>
+        <div class="panel roadmap-panel"><div class="panel-head"><div><span class="eyebrow">PROGRESS</span><h3>Engineering roadmap</h3></div><span id="roadmapPercent">0%</span></div><div class="progress"><i id="roadmapBar"></i></div><div class="skill-list" id="skillList"></div></div>
+      </section>
+
+      <section id="trading" class="section locked-section">
+        <div class="section-intro"><div><span class="eyebrow">03 / FINANCE</span><h2>Trading Dashboard</h2><p>Practice first. The dashboard unlocks only after Finance Skills are complete.</p></div><button class="secondary-btn" id="setTarget">Set monthly target</button></div>
+        <div id="tradeLock" class="lock-banner">🔒 Complete Finance Skills to unlock the Trading Dashboard.</div>
+        <div id="tradingContent">
+          <div class="kpi-grid">
+            <article class="kpi"><span>Monthly Target</span><strong id="targetKpi">₹10,000</strong><small>editable</small></article>
+            <article class="kpi"><span>Monthly P&amp;L</span><strong id="pnlKpi">₹0</strong><small>demo data</small></article>
+            <article class="kpi"><span>Win Rate</span><strong>58%</strong><small>19 trades</small></article>
+            <article class="kpi"><span>Best Day</span><strong>+₹4,175</strong><small>demo data</small></article>
+          </div>
+          <div class="grid-2">
+            <article class="panel"><div class="panel-head"><div><span class="eyebrow">MONTH</span><h3 id="monthLabel">June 2025</h3></div><span class="muted">19 trades · 12 trading days</span></div><div class="calendar" id="tradeCalendar"></div></article>
+            <article class="panel"><div class="panel-head"><div><span class="eyebrow">PERFORMANCE</span><h3>P&amp;L trend</h3></div></div><canvas id="pnlChart" height="250"></canvas></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="goals" class="section">
+        <div class="section-intro"><div><span class="eyebrow">04 / LONG TERM</span><h2>Goals</h2><p>Attach an amount, deadline and notes to each goal. Import/export your data as JSON.</p></div><div class="top-actions"><button class="secondary-btn" id="importBtn">Import JSON</button><button class="primary-btn" id="addGoal">＋ Add goal</button><input type="file" id="goalFile" accept=".json" hidden></div></div>
+        <div class="goal-grid" id="goalGrid"></div>
+      </section>
+
+      <section id="design" class="section">
+        <div class="section-intro"><div><span class="eyebrow">DESIGN PORTFOLIO</span><h2>UI/UX Lab</h2><p>A separate showcase layer for landing pages, SaaS dashboards and interaction concepts.</p></div><span class="pill">HTML · CSS · JAVASCRIPT</span></div>
+        <div class="design-grid">
+          <article class="design-card dark"><span>LANDING PAGE</span><h3>Embedded Engineer</h3><p>Personal brand page with skills, projects and career CTA.</p><button>View concept ↗</button></article>
+          <article class="design-card light"><span>SAAS PRODUCT</span><h3>LifeOS Analytics</h3><p>Task analytics, streaks, progress and unlockable modules.</p><button>View concept ↗</button></article>
+          <article class="design-card accent"><span>FINANCE UI</span><h3>Trading Journal</h3><p>Monthly targets, calendar P&amp;L and performance metrics.</p><button>View concept ↗</button></article>
+          <article class="design-card outline"><span>PRODUCT SYSTEM</span><h3>Custom AI Linux OS</h3><p>Future product landing page for a lightweight personal AI operating system.</p><button>View concept ↗</button></article>
+        </div>
+        <article class="panel design-notes"><span class="eyebrow">UI/UX DIRECTION</span><h3>Design principles</h3><div class="chips"><span>Clear hierarchy</span><span>Progressive disclosure</span><span>Accessible contrast</span><span>Responsive layout</span><span>Micro-interactions</span><span>Data storytelling</span><span>Minimal SaaS aesthetic</span><span>Mobile-first</span></div></article>
+      </section>
+
+      <footer>LifeOS · Personal Task Management Portfolio · Built with HTML, CSS &amp; JavaScript</footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm">
+      <div class="dialog-head"><h3>Add quick task</h3><button value="cancel" class="icon-btn">×</button></div>
+      <label>Task name<input id="taskName" required placeholder="e.g. 20 C programs"></label>
+      <label>Category<select id="taskCategory"><option>Daily Routine</option><option>Core Skills</option><option>Career Development</option><option>Finance Skills</option><option>Goals</option></select></label>
+      <button class="primary-btn" value="default">Add task</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
